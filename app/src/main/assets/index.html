@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMART DOST</title>
+<style>
+body{margin:0;padding:20px;font-family:Arial;background:#15183b;color:white}
+h1{color:#aa99ff;text-align:center}
+button{padding:12px;border:0;border-radius:12px;background:#7962ed;color:white;margin:5px}
+textarea{width:95%;height:120px;border-radius:12px;padding:10px;font-size:16px}
+.card{background:#ffffff18;padding:18px;margin:12px 0;border-radius:16px}
+input{padding:12px;border-radius:10px;width:90%}
+
+body.light {
+  background:#f1f3ff;
+  color:#171936;
+}
+body.light .card {
+  background:#ffffff;
+  color:#171936;
+  border:1px solid #ddddf5;
+}
+\n</style>
+</head>
+<body>
+<h1>🤖 SMART DOST</h1>
+<p style="text-align:center">Arjun Gaming King ❤️</p>
+
+<div class="card">
+<h2>🎮 Gaming Zone</h2>
+<p>अपनी पसंद के गेम की दुनिया में जाओ!</p>
+<div class="card">
+<h3>🏍️ Indian Bike Driving 3D</h3>
+<p>Bike Racing और New Tricks</p>
+<button onclick="window.open('https://www.youtube.com/results?search_query=Indian+Bike+Driving+3D','_blank')">Watch Videos</button>
+</div>
+<div class="card">
+<h3>🔥 Free Fire</h3>
+<p>Headshot और Custom Matches</p>
+<button onclick="window.open('https://www.youtube.com/results?search_query=Free+Fire+Gameplay','_blank')">Watch Videos</button>
+</div>
+</div>
+\n<div class="card">
+<h2>📝 My Notes</h2>
+<textarea id="note" placeholder="अपना नोट यहाँ लिखें..."></textarea>
+<br>
+<button onclick="saveNote()">💾 Save Note</button>
+<div id="saved"></div>
+</div>
+<div class="card">
+<h2>🧮 Calculator</h2>
+<input id="num1" type="number" placeholder="पहला नंबर">
+<br><br>
+<input id="num2" type="number" placeholder="दूसरा नंबर">
+<br>
+<button onclick="calculate()">➕ Add</button>
+<button onclick="calculate('-')">➖ Subtract</button>
+<button onclick="calculate('*')">✖ Multiply</button>
+<button onclick="calculate('/')">➗ Divide</button>
+<h3 id="result">Result: 0</h3>
+</div>
+
+<div style="text-align:center;margin:20px">
+<button onclick="toggleTheme()">🌙 / ☀️ Change Theme</button>
+</div>
+\n<script>
+function saveNote(){
+ let n=document.getElementById('note').value.trim();
+ if(!n)return alert('पहले कुछ लिखो!');
+ let a=JSON.parse(localStorage.getItem('notes')||'[]');
+ a.push(n);
+ localStorage.setItem('notes',JSON.stringify(a));
+ document.getElementById('note').value='';
+ showNotes();
+}
+function showNotes(){
+ let a=JSON.parse(localStorage.getItem('notes')||'[]');
+ document.getElementById('saved').innerHTML='';
+ a.forEach((n,i)=>{
+ let d=document.createElement('div');
+ d.className='card';
+ let p=document.createElement('p');
+ p.textContent=n;
+ let b=document.createElement('button');
+ b.textContent='🗑️ Delete';
+ b.onclick=()=>{
+ a.splice(i,1);
+ localStorage.setItem('notes',JSON.stringify(a));
+ showNotes();
+ };
+ d.append(p,b);
+ document.getElementById('saved').append(d);
+ });
+}
+function calculate(op='+'){
+ let a=Number(document.getElementById('num1').value);
+ let b=Number(document.getElementById('num2').value);
+ if(op==='/'&&b===0)return alert('Zero से divide नहीं कर सकते!');
+ let r=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;
+ document.getElementById('result').textContent='Result: '+r;
+}
+showNotes();
+
+function toggleTheme(){
+ document.body.classList.toggle('light');
+ localStorage.setItem('smartTheme',
+ document.body.classList.contains('light')?'light':'dark');
+}
+if(localStorage.getItem('smartTheme')==='light'){
+ document.body.classList.add('light');
+}
+\n</script>
+
+<div class="card" id="myvideos">
+<h2>🎬 My YouTube Videos</h2>
+<p>Arjun cheat code King boy</p>
+<h3>🔥 My Gaming Channel</h3>
+<a href="https://www.youtube.com/@Arjuncheatcodekingboy/videos" target="_blank">
+<button>▶ Watch My All Videos</button>
+</a>
+<br>
+<a href="https://www.youtube.com/@Arjuncheatcodekingboy" target="_blank">
+<button>🔴 Subscribe My Channel</button>
+</a>
+</div>
+\n
+<div class="card" id="channel2">
+<h2>🔥 WK HKLP STAR GAMER</h2>
+<p>मेरा दूसरा Gaming Channel</p>
+<a href="https://www.youtube.com/@WKHKLPSTARGAMER/videos" target="_blank">
+<button>▶ Watch All Videos</button>
+</a>
+<br>
+<a href="https://www.youtube.com/@WKHKLPSTARGAMER" target="_blank">
+<button>🔴 Subscribe</button>
+</a>
+</div>
+\n</body>
+</html>

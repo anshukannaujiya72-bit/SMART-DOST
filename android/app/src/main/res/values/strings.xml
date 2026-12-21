@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SMART DOST</string>
+    <string name="title_activity_main">SMART DOST</string>
+    <string name="package_name">com.arjun.smartdost</string>
+    <string name="custom_url_scheme">com.arjun.smartdost</string>
+</resources>
